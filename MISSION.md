@@ -1,17 +1,13 @@
 # Misja
 
-Zaprojektować, zbudować i sprawdzić małą funkcję AI w aplikacji webowej: podpowiadanie kategorii zgłoszeń dla pracownika wsparcia.
+Zrozumieć działanie współczesnych modeli AI oraz nauczyć się świadomie projektować efektywne, powtarzalne i skalowalne procesy współpracy człowieka z AI — zarówno w pracy zawodowej, jak i poza nią.
 
-## Co powstanie w trakcie kursu
+## Punkt wyjścia
 
-1. **Specyfikacja.** Opis problemu, reguła bez modelu, kontrakt wyniku, moment decyzji pracownika i zachowanie przy braku odpowiedzi.
-2. **Prototyp.** Jeden przepływ od wklejenia treści zgłoszenia do potwierdzenia albo poprawienia kategorii przez pracownika.
-3. **Ocena.** Porównanie reguły i wersji z AI na tej samej próbce. Raport pokazujący trafne sugestie, błędne podpowiedzi i sprawy wymagające ręcznej decyzji.
+Context Engineering. Zacznę od zrozumienia, jakie informacje model dostaje przed odpowiedzią i jak ich dobór wpływa na wynik. Potem przejdę do dobierania źródeł, przekazywania stanu między etapami i oceny jakości odpowiedzi.
 
-## Jak zakończyć pierwszy etap
+## Po czym poznam postęp?
 
-Przygotować specyfikację, z której można wyprowadzić sprawdzenia dla prostego zgłoszenia, niejednoznacznego opisu, niepoprawnego wejścia i awarii modelu. Po ocenie prototypu uzasadnić, w których przypadkach model pomaga i gdzie warto pozostać przy regule albo decyzji człowieka.
+Potrafię opisać, skąd proces pobiera dane, co przekazuje modelowi, kiedy decyzję przejmuje człowiek i jak sprawdzić wynik na nowym przypadku. Potrafię użyć tego samego schematu w zadaniu zawodowym i prywatnym.
 
-## Pierwsza lekcja
-
-[Co powierzyć modelowi?](lessons/0001-kiedy-uzyc-modelu.html)
+[Pierwsza lekcja](lessons/0001-dobor-kontekstu.html)

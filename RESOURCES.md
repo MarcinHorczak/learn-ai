@@ -1,3 +1,4 @@
 # Źródła
 
-- [Google. Rules of Machine Learning, reguła 1](https://developers.google.com/machine-learning/guides/rules-of-ml#rule_1_dont_be_afraid_to_launch_a_product_without_machine_learning) — prosty punkt odniesienia przed wprowadzeniem modelu.
+- Anthropic, *Effective context engineering for AI agents*. Punkt wyjścia do doboru kontekstu i pracy z ograniczonym oknem kontekstu. [Artykuł](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+- Liu i in., *Lost in the Middle*. Badanie pokazuje, jak pozycja istotnej informacji w długim wejściu wpływała na wyniki badanych modeli. [Publikacja](https://aclanthology.org/2024.tacl-1.9/)

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Co model powinien dostać przed odpowiedzią?</title>
+  <link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+  <main>
+    <nav><a href="../">Spis lekcji</a></nav>
+    <h1>Co model powinien dostać przed odpowiedzią?</h1>
+    <p class="meta">Ćwiczenie na około 12 minut</p>
+    <p>Po lekcji przygotujesz krótki szablon wejścia dla modelu i sprawdzisz, czy na jego podstawie odpowiedź spełnia Twoje kryteria.</p>
+
+    <h2>Co model widzi?</h2>
+    <p>Model językowy przewiduje kolejne tokeny na podstawie informacji dostępnych podczas generowania. Kontekst może obejmować polecenie, historię rozmowy, fragmenty dokumentów i wyniki narzędzi przekazane modelowi. Context Engineering polega na projektowaniu tego, które informacje trafią do modelu na danym etapie. Okno kontekstu ma ograniczoną pojemność, a znalezienie ważnej informacji może być trudniejsze, gdy ginie ona w długim wejściu. <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic</a> · <a href="https://aclanthology.org/2024.tacl-1.9/">Liu i in.</a></p>
+
+    <h2>Przykład z pracy</h2>
+    <p>Chcesz zamienić notatkę ze spotkania w listę działań. Wklej polecenie A w nowej rozmowie, a polecenie B w drugiej, używając tego samego modelu. W obu wersjach użyjesz tej samej instrukcji. W drugiej dodasz materiał, z którego model może wyprowadzić wynik.</p>
+    <pre><code>A
+Wypisz zadania ze spotkania jako tabelę: działanie | osoba | termin.
+Jeśli pole jest nieznane, wpisz „do ustalenia”.
+
+B
+Wypisz zadania ze spotkania jako tabelę: działanie | osoba | termin.
+Jeśli pole jest nieznane, wpisz „do ustalenia”.
+
+Notatka ze spotkania
+Ola przygotuje listę otwartych pytań do 18 grudnia.
+Trzeba ustalić datę testu. Nie przypisano osoby ani terminu.</code></pre>
+    <details>
+      <summary>Sprawdź obie odpowiedzi</summary>
+      <p>W A poprawną reakcją jest prośba o notatkę albo zaznaczenie, że brakuje danych. W B oczekuj dwóch wierszy: przygotowanie listy z Olą i 18 grudnia oraz ustalenie daty testu z dwoma polami „do ustalenia”. Przyznaj punkt za każde poprawne działanie i punkt za oba poprawnie oznaczone braki. Sprawdź też, czy model dopisał szczegóły bez podstawy. To porównanie ilustruje mechanizm na jednej próbce.</p>
+    </details>
+
+    <h2>Przenieś schemat na własne zadanie</h2>
+    <p>Załóż, że planujesz sobotni obiad. Jedna osoba je wegetariańsko, masz 30 minut i w domu są makaron, pomidory oraz soczewica. Zapisz polecenie dla modelu. Poproś o posiłek i sposób podania potrzebnych zakupów. Ustal, jak ocenisz odpowiedź, zanim ją zobaczysz.</p>
+    <details>
+      <summary>Porównaj ze wzorem i sprawdź wynik</summary>
+      <p>„Zaproponuj jeden wegetariański obiad dla dwóch osób do zrobienia w 30 minut. Mam makaron, pomidory i soczewicę. Podaj danie, szacowany czas i osobną listę zakupów. Gdy zakupy są zbędne, wpisz «brak»”. Sprawdź, czy danie jest wegetariańskie, mieści się w limicie i uwzględnia składniki dostępne w domu. W nowej próbie zmień jeden warunek, np. limit czasu. Zobacz, czy ten sam szablon nadal pomaga sprawdzić odpowiedź.</p>
+    </details>
+    <p>Jutro spróbuj z pamięci zapisać polecenie, dane wejściowe i kryterium sprawdzenia dla innego zadania. Jeśli chcesz omówić swój wynik lub coś jest niejasne, zapytaj mnie w rozmowie.</p>
+    <nav aria-label="Materiały"><a href="../">Spis lekcji</a> · <a href="../reference/dobor-kontekstu.html">Ściąga do doboru kontekstu</a> · <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Lektura źródłowa</a></nav>
+  </main>
+</body>
+</html>
