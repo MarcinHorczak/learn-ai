@@ -7,3 +7,4 @@
 
 5. Do ćwiczenia dołącz fikcyjne dane wejściowe lub fragmenty kodu potrzebne do wykonania zadania. Pokaż je w lekcji, a wieloplikowe przykłady umieść także w `examples/`. Pod odpowiedzią pokaż, jak sprawdzić wynik na tych danych.
 6. Orientacyjnie planuj 10–15 minut na lekcję. Jeśli temat na to pozwala, dodaj drugi wariant ćwiczenia z przykładowym rozwiązaniem.
+7. Zakładaj doświadczenie programistyczne oraz pracę z agentami i skillami. Nowy mechanizm AI wyjaśnij prostym językiem na jednym przykładzie z workflow. Gdy pasuje do tematu, dodaj krótkie przeniesienie do codzienności.

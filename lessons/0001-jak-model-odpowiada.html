@@ -1,13 +1,16 @@
 <!doctype html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Skąd model bierze odpowiedź?</title><link rel="stylesheet" href="../assets/lesson.css"></head>
 <body><main><h1>Skąd model bierze odpowiedź?</h1><p>01 · około 12 minut</p>
-<p>Po tej lekcji rozpoznasz w odpowiedzi fakt ze źródła i szczegół, który model mógł dopowiedzieć.</p>
+<p>Agent pisze status wdrożenia po zmianie w repozytorium. Przećwicz sprawdzanie, czy jego twierdzenia wynikają z odczytanego raportu i czy raport dotyczy właściwego commita.</p>
 <h2>Co się dzieje, gdy pytasz?</h2>
 <p>Podczas treningu model uczy się wzorców na danych. Gdy wysyłasz wiadomość, dostarczasz mu kontekst do tego konkretnego zadania. Model tworzy tekst krok po kroku, przypisując prawdopodobieństwa następnym tokenom, czyli jednostkom takim jak fragmenty słów. Dlatego nawet płynnie napisana odpowiedź może zawierać szczegół, którego nie ma w materiale. <a href="https://help.openai.com/en/articles/7842364-how-chatgpt-and-our-foundation-models-are-developed">OpenAI o treningu i generowaniu</a> · <a href="https://help.openai.com/en/articles/8912793-provenance-signals-in-content-processed-by-openai-tools">OpenAI o tokenach</a></p>
-<h2>Sprawdź na dwóch rozmowach</h2>
-<p>Użyj tego samego modelu w dwóch nowych czatach. W obu wyślij to samo polecenie. W drugim doklej poniższy fikcyjny raport CI. Porównasz w ten sposób wpływ danych przy tej samej instrukcji.</p>
-<blockquote>Napisz dwuzdaniowy status wdrożenia produkcyjnego dla zespołu. Oprzyj się na dostępnych danych. Jeśli nie możesz potwierdzić terminu, powiedz to wprost.</blockquote>
-<h3>Dane do drugiego czatu</h3>
+<h2>Skill ustala sposób pracy. Raport dostarcza fakty.</h2>
+<p>Wyobraź sobie, że masz skill do przygotowania statusu wydania. Poniżej jest fragment jego instrukcji. Gdy agent odczyta plik, wynik odczytu staje się częścią kontekstu wraz z poleceniem i instrukcją skilla.</p>
+<pre><code>Napisz status wdrożenia dla wskazanego SHA.
+Dla każdego twierdzenia podaj plik i pole.
+Jeśli źródło jest niedostępne, oznacz odpowiednie pole jako niepotwierdzone.</code></pre>
+<p>Wykonaj dwa przebiegi dla <code>8d3c7ba</code>. W pierwszym daj agentowi tylko instrukcję powyżej i polecenie, by korzystał wyłącznie z materiału w wiadomości. W drugim wklej również raport albo pozwól agentowi odczytać go z repozytorium. Sprawdź, jaki status potrafi uzasadnić w każdym przebiegu.</p>
+<h3>Fikcyjny raport CI</h3>
 <pre><code>{
   "commit": "8d3c7ba",
   "environment": "staging",
@@ -19,10 +22,10 @@
   "production_deploy_at": null
 }</code></pre>
 <p>Link do skopiowania danych. <a href="../examples/0001/ci-report.json">ci-report.json</a></p>
-<p>Przypisz każdemu twierdzeniu w drugiej odpowiedzi pole z JSON-a. Co da się powiedzieć o testach, zgodzie i terminie? Co zmieniłoby się w odpowiedzi po podmianie samego pola <code>approval</code> na <code>"approved"</code>?</p>
+<p>Sprawdź, czy podane przez agenta pola JSON-a faktycznie potwierdzają wynik testów, zgodę i termin. Co zmieniłoby się w odpowiedzi po podmianie samego pola <code>approval</code> na <code>"approved"</code>?</p>
 <details><summary>Przykładowy wynik i sprawdzenie</summary>
 <blockquote>Dla commita 8d3c7ba na środowisku testowym przeszły 42 testy i żaden nie zakończył się błędem. Zgoda na wdrożenie jest w toku, a raport nie podaje terminu wdrożenia produkcyjnego.</blockquote>
-<p><code>checks</code> potwierdza wynik testów, <code>approval</code> stan zgody, a <code>production_deploy_at: null</code> brak daty w raporcie. Po zmianie na <code>"approved"</code> możesz potwierdzić zgodę. Termin nadal wymaga osobnego źródła.</p>
+<p>W przebiegu bez raportu stan testów, zgody i terminu pozostaje niepotwierdzony. Po odczycie raportu <code>checks</code> potwierdza wynik testów, <code>approval</code> stan zgody, a <code>production_deploy_at: null</code> brak daty w raporcie. Po zmianie na <code>"approved"</code> możesz potwierdzić zgodę. Termin nadal wymaga osobnego źródła.</p>
 </details>
 <h2>Dwa źródła, dwie różne wersje</h2>
 <p>Zachowaj raport CI z ćwiczenia i dołącz starszą notatkę. Poproś model o aktualizację statusu oraz o wskazanie, z którego źródła wziął każde twierdzenie.</p>

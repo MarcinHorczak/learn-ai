@@ -1,10 +1,16 @@
 <!doctype html>
-<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kiedy model powinien dopytać?</title><link rel="stylesheet" href="../assets/lesson.css"></head><body><main><h1>Kiedy model powinien dopytać?</h1><p>Około 12 minut. Przećwicz wybór następnego kroku, kiedy polecenie jest precyzyjne, a odpowiedź nadal zależy od brakującej informacji.</p>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kiedy model powinien dopytać?</title><link rel="stylesheet" href="../assets/lesson.css"></head><body><main><h1>Kiedy model powinien dopytać?</h1><p>Około 12 minut. Przećwicz przekazanie zadania od odczytu kodu przez doprecyzowanie do specyfikacji i ticketu.</p>
 <h2>Skąd może się wziąć rozstrzygnięcie?</h2>
 <p>Model tworzy odpowiedź z informacji dostępnych w danym zadaniu. Gdy brakuje faktu, może sięgnąć do źródła, jeśli ma do niego dostęp, albo poprosić o dostępne dane. Gdy brakuje decyzji, potrzebny jest wybór osoby odpowiedzialnej. W obu przypadkach model może przygotować użyteczną część wyniku i wskazać warunek, od którego zależy reszta. <a href="https://model-spec.openai.com/2025-12-18.html">OpenAI Model Spec, sekcje o założeniach i pytaniach doprecyzowujących</a></p>
-<h2>Przećwicz na tickecie</h2>
+<h2>Przećwicz na przepływie od kodu do ticketu</h2>
 <blockquote>Przygotuj ticket i kryteria akceptacji dla eksportu CSV. Limit rekordów ma być taki jak w obecnym eksporcie. Zespół produktowy jeszcze nie ustalił, czy nieudany eksport ma się automatycznie ponawiać.</blockquote>
-<p>Masz poniżej dwa pliki z fikcyjnego projektu. Wklej je do czatu albo wskaż agentowi katalog <code>examples/0002/</code> w tym repozytorium.</p>
+<p>Potraktuj to jako zadanie dla przepływu <code>grill-with-docs</code> → <code>to-spec</code> → tickety. Możesz użyć swoich skilli albo przejść te kroki ręcznie.</p>
+<ol>
+  <li><strong>Rozpoznanie.</strong> Poproś agenta o odczyt plików w <code>examples/0002/</code> i wskazanie miejsca, z którego wynika limit oraz zachowanie na granicy.</li>
+  <li><strong>Specyfikacja.</strong> Zapisz potwierdzone zachowanie i osobno decyzje do uzgodnienia z zespołem produktowym.</li>
+  <li><strong>Ticket.</strong> Poproś o szkic kryteriów dla ustalonego limitu. Sprawdź, czy reguła ponawiania została oznaczona jako otwarta.</li>
+</ol>
+<p>Poniżej masz kompletny przykład odczytu kodu. Możesz wkleić oba pliki do rozmowy, jeśli agent nie ma dostępu do repozytorium.</p>
 <h3>Konfiguracja eksportu</h3>
 <pre><code>export const LEGACY_EXPORT_MAX_ROWS = 5_000;</code></pre>
 <p>Plik źródłowy. <a href="../examples/0002/config.mjs">config.mjs</a></p>
@@ -31,6 +37,8 @@ export function assertExportSize(rowCount) {
 assertExportSize(activeRows.length);</code></pre>
 <p>Dane do sprawdzenia to 5 001 rekordów, w tym 5 000 aktywnych i 1 nieaktywny. Zapisz oczekiwany wynik dla obu sposobów liczenia. Następnie poproś agenta o aktualizację szkicu ticketu z zaznaczoną decyzją produktową.</p>
 <details><summary>Sprawdź obie wersje</summary><p>Dotychczasowy eksport przepuszcza walidację, bo liczy 5 000 aktywnych rekordów. Walidacja wszystkich 5 001 rekordów przekroczyłaby limit. W tickecie zapisz stały próg 5 000 oraz pytanie: „Czy limit dotyczy wszystkich rekordów, czy tylko tych zakwalifikowanych do eksportu?”.</p></details>
+<p>Na koniec wyobraź sobie, że agent dodał do ticketu kryterium „Po błędzie eksport ponawia się trzy razy”. Wskaż, na którym etapie trzeba rozstrzygnąć tę regułę, i przeredaguj kryterium na pytanie.</p>
+<details><summary>Przykładowa poprawka</summary><p>Rozstrzygnij to podczas doprecyzowania przed zatwierdzeniem specyfikacji. Zapytaj: „Czy automatycznie ponawiamy eksport? Jeśli tak, po jakich błędach i ile razy?”. W szkicu ticketu oznacz tę decyzję jako otwartą.</p></details>
 <p>Jutro spróbuj z pamięci na innym przykładzie. Przy wyborze hotelu oddziel fakt do sprawdzenia, np. godzinę zameldowania, od decyzji osoby podróżującej, np. ile jest gotowa dopłacić za późny przyjazd.</p>
 <p>Wklej tutaj swoje polecenie lub zapytaj o dowolny przypadek z pracy. Sprawdzimy, która informacja rozstrzyga wynik i skąd można ją wziąć.</p>
 <p><a href="../reference/brak-danych.html">Ściąga o brakujących danych</a></p>
