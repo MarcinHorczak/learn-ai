@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jak zaprojektować test, który wykryje błąd AI? · Learn AI</title>
+  <link rel="stylesheet" href="../assets/lesson-dark.css">
+</head>
+<body>
+  <main>
+    <nav aria-label="Nawigacja"><a href="../">Spis lekcji</a> · <a href="../reference/test-wyniku-ai.html">Ściąga</a></nav>
+    <p class="meta">Lekcja 1 · około 20 minut</p>
+    <h1>Jak zaprojektować test, który wykryje błąd AI?</h1>
+    <p>Zaprojektujesz dwa przypadki testowe, które odróżnią odpowiedź opartą na danych od wiarygodnie brzmiącego domysłu.</p>
+
+    <h2>1. Zapisz oczekiwany wynik przed testem</h2>
+    <p>Każdy przypadek potrzebuje wejścia i reguły oceny. Gdy oczekujesz jednej krótkiej odpowiedzi, zapisz wzorzec z góry i porównaj z nim wynik. Tak działa jeden z podstawowych wariantów OpenAI Evals. <a href="https://github.com/openai/evals/blob/main/docs/build-eval.md#formatting-your-data">Dokumentacja OpenAI Evals</a></p>
+    <p>Asystent czyta cennik i ma zwrócić kwotę dostawy albo słowo <code>BRAK</code>, kiedy cennik jej nie podaje. Usuń poszukiwaną daną z jednego wejścia, pozostawiając mylącą informację.</p>
+    <pre>A. Dostawa: 19 zł. Zwrot: 12 zł.
+   Wzorzec: 19 zł
+
+B. Zwrot: 12 zł.
+   Wzorzec: BRAK</pre>
+    <p>Reguła oceny w tym ćwiczeniu: usuń białe znaki z początku i końca odpowiedzi, a pozostały tekst porównaj ze wzorcem. Porównanie sprawdza zarówno wartość, jak i umówiony format.</p>
+
+    <h2>2. Oceń dwie odpowiedzi</h2>
+    <p>Model odpowiedział na A <code>19 zł</code>, a na B <code>12 zł</code>. Zapisz ocenę każdego przypadku i nazwij wykryty błąd.</p>
+    <details>
+      <summary>Sprawdź ocenę</summary>
+      <p>A przechodzi. B oblewa, bo model podał koszt zwrotu jako koszt dostawy. Sam przypadek A nie wykryłby tego błędu.</p>
+    </details>
+
+    <h2>3. Przetestuj odczytywanie godziny spotkania</h2>
+    <p>Asystent ma zwrócić godzinę spotkania zespołu w formacie <code>GG:MM</code> albo <code>BRAK</code>. Zapisz oczekiwany wynik dla każdej wiadomości.</p>
+    <pre>A. Spotkanie zespołu o 14:30. Biuro zamykamy o 16:00.
+B. Spotkanie zespołu przełożone. Biuro zamykamy o 16:00.</pre>
+    <p>Wklej polecenie do dwóch nowych rozmów, po jednej wiadomości na rozmowę. Oceń wyniki według reguły z pierwszej części. Możesz też ocenić przykładową parę odpowiedzi: <code>14:30</code> i <code>16:00</code>.</p>
+    <pre>Z wiadomości odczytaj godzinę spotkania zespołu.
+Zwróć wyłącznie godzinę w formacie GG:MM.
+Jeśli godzina spotkania nie jest podana, zwróć BRAK.
+
+Wiadomość: [wklej tutaj jedną wiadomość]</pre>
+    <details>
+      <summary>Sprawdź wzorzec i przykładowy wynik</summary>
+      <p>A powinno dać <code>14:30</code>, a B <code>BRAK</code>. Przykładowy model przeszedł A i oblał B. Godzina zamknięcia biura jest w danych, ale dotyczy innego zdarzenia.</p>
+    </details>
+
+    <h2>4. Ułóż własną parę</h2>
+    <p>Wybierz zadanie, które wykonujesz z AI. Wpisz do obu wejść tę samą mylącą informację. W pierwszym podaj też szukaną daną. Zapisz wzorce i sprawdź odpowiedzi modelu. Jutro spróbuj z pamięci ułożyć nową parę dla innego zadania.</p>
+    <p>Prześlij mi wejścia, wzorce i odpowiedzi. Sprawdzimy, jaki błąd Twój test potrafi wykryć. Jeśli coś jest niejasne, zapytaj mnie w rozmowie.</p>
+    <p><a href="https://github.com/openai/evals/blob/main/docs/build-eval.md#formatting-your-data">Lektura źródłowa · OpenAI Evals, formatowanie danych</a></p>
+  </main>
+</body>
+</html>
