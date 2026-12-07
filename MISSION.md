@@ -1,17 +1,23 @@
 # Misja
 
-Zrozumieć od podstaw, jak działa AI i jak świadomie z nim pracować w pracy i codzienności.
+Projektować sposób pracy z agentem AI w zadaniach programistycznych i umieć sprawdzić, czy wynik nadaje się do użycia.
 
-## Punkt wyjścia
+## Cel najbliższego etapu
 
-Znam podstawy skilli i MCP. Wygenerowałem kilka skilli i niedawno zacząłem używać skilli Matta Pococka w pracy. Nie zbudowałem jeszcze własnego serwera MCP.
+Usprawnić jeden powtarzalny proces, na przykład przejście od niejasnego wymagania do ticketu gotowego do wdrożenia. Sprawdzić ten sam proces na dwóch zadaniach, w tym na jednym z brakującymi lub sprzecznymi danymi.
 
-## Po czym poznam postęp
+## Po czym poznać postęp
 
-Potrafię wyjaśnić własnymi słowami, skąd bierze się odpowiedź modelu, dobrać kontekst do zadania i sprawdzić, które fragmenty wyniku mają oparcie w źródle. Potrafię użyć tego zarówno przy zadaniu zawodowym, jak i codziennym.
+1. Wskazać, jakie instrukcje wnosi skill, co agent ustalił na podstawie kodu lub dokumentacji i gdzie potrzebna jest decyzja człowieka.
+2. Zweryfikować kluczowe twierdzenia na podstawie pliku, testu lub uzgodnionego wymagania.
+3. Po dwóch próbach wskazać jedną zmianę, która ograniczyła poprawki albo ułatwiła sprawdzenie wyniku, i pokazać to na konkretnym przykładzie.
 
-## Zacznij tutaj
+## Jak ćwiczyć
 
-[01. Skąd model bierze odpowiedź?](lessons/0001-jak-model-odpowiada.html)
+Każdy mechanizm wyjaśnić prostym językiem i przećwiczyć na danych lub kodzie. Gdy pasuje do tematu, zastosować tę samą metodę w codziennym zadaniu, np. przy porównywaniu ofert na podstawie dokumentów.
+
+## Lekcje
+
+[01. Skąd model bierze odpowiedź?](lessons/0001-jak-model-odpowiada.html) · [02. Kiedy model powinien dopytać?](lessons/0002-kiedy-model-powinien-dopytac.html)
 
 [Źródła](RESOURCES.md)
