@@ -9,11 +9,22 @@
 <body>
   <main>
     <h1>Co powierzyć modelowi?</h1>
-    <p>Około 12 minut</p>
-    <p>Zaprojektuj pierwszą wersję funkcji porządkującej zgłoszenia. Na końcu będziesz mieć opis tego, co sprawdza kod, co proponuje model i kiedy decyzję przejmuje człowiek.</p>
+    <p>Około 20–25 minut</p>
+    <h2>Po tej lekcji</h2>
+    <p>Napiszesz krótką specyfikację funkcji, którą inny programista mógłby wdrożyć. Będzie zawierać regułę działającą bez modelu, warunek użycia modelu, moment decyzji pracownika i zachowanie interfejsu po błędzie. W tej lekcji wystarczy opis i tabelka przypadków. Kod prototypu powstanie w kolejnym etapie.</p>
 
     <h2>Punkt wyjścia</h2>
     <p>Pracownik wsparcia czyta zgłoszenie i wybiera kategorię: płatności, konto albo problem techniczny. Zacznij od prostej reguły, np. słowa „faktura” sugerują płatności. Taka wersja da Ci wynik do porównania, gdy dodasz model interpretujący swobodny tekst. <a href="https://developers.google.com/machine-learning/guides/rules-of-ml#rule_1_dont_be_afraid_to_launch_a_product_without_machine_learning">Google: Rules of Machine Learning, reguła 1</a></p>
+
+    <h2>Przykład rozwiązany krok po kroku</h2>
+    <p>Zgłoszenie 104 brzmi: „Potrzebuję faktury za ostatnie zamówienie”. Pracownik chce szybko wybrać kategorię i zachować możliwość poprawienia podpowiedzi.</p>
+    <ol>
+      <li><strong>Sprawdź dane.</strong> Kod usuwa białe znaki na brzegach. Tekst jest niepusty, więc można go sklasyfikować.</li>
+      <li><strong>Sprawdź prostą regułę.</strong> W tym prototypie szukamy fragmentu <code>faktur</code> w tekście zamienionym na małe litery. Pasuje do „faktury”, więc kod podpowiada kategorię „płatności”.</li>
+      <li><strong>Pokaż stan w interfejsie.</strong> Pole kategorii zawiera propozycję „Płatności”. Pracownik może ją zmienić. Zapis kategorii następuje dopiero po kliknięciu „Potwierdź”.</li>
+      <li><strong>Sprawdź projekt.</strong> Dla zgłoszenia 104 test oczekuje podpowiedzi „Płatności”, braku wywołania modelu i pustej zapisanej kategorii przed potwierdzeniem.</li>
+    </ol>
+    <p>Ten przykład daje punkt odniesienia do oceny wersji z AI. W kolejnych danych reguła może nie znaleźć dopasowania, choć człowiek bez trudu rozpozna temat.</p>
 
     <h2>Przydziel odpowiedzialność</h2>
     <pre><code>[
@@ -30,7 +41,7 @@
     <details>
       <summary>Porównaj z przykładowym projektem</summary>
       <ul>
-        <li><strong>101.</strong> Model może zaproponować „płatności”. Prosta reguła szukająca wyłącznie słowa „faktura” nie wykryje tego opisu. Pracownik może zaakceptować albo poprawić sugestię.</li>
+        <li><strong>101.</strong> Model może zaproponować „płatności”. Prosta reguła szukająca fragmentu „faktur” nie wykryje tego opisu. Pracownik może zaakceptować albo poprawić sugestię.</li>
         <li><strong>102.</strong> Zgłoszenie pasuje do problemu z kontem i do usterki po aktualizacji. Zachowaj je do ręcznej klasyfikacji lub doprecyzowania.</li>
         <li><strong>103.</strong> Kod odrzuca tekst pusty po usunięciu białych znaków. Model jest tu zbędny.</li>
       </ul>
@@ -41,6 +52,22 @@
 }</code></pre>
       <p>Kod sprawdza, czy sugestia znajduje się na liście kategorii, zanim pokaże ją w interfejsie. Przy przekroczeniu czasu oczekiwania interfejs zachowuje treść zgłoszenia i pozwala wybrać kategorię ręcznie.</p>
     </details>
+
+    <h2>Co oddajesz po ćwiczeniu</h2>
+    <p>Uzupełnij poniższy szablon. Użyj danych 101–103 i dodaj osobny scenariusz, w którym model przekracza czas oczekiwania.</p>
+    <pre><code>Problem pracownika:
+Reguła bez modelu:
+Kiedy uruchamiam model:
+Co zapisuję przed i po potwierdzeniu:
+Co widzi pracownik po awarii:
+Przypadek → oczekiwany wynik → jak sprawdzę:</code></pre>
+    <p>Specyfikacja jest gotowa, gdy z opisu da się wyprowadzić cztery sprawdzenia:</p>
+    <ul>
+      <li>System może pokazać podpowiedź dla 101, a kategoria pozostaje niezapisana do potwierdzenia.</li>
+      <li>Dla 102 projekt wskazuje, jak pracownik rozstrzyga niejednoznaczność.</li>
+      <li>Przy 103 kod pokazuje błąd danych bez wywołania modelu.</li>
+      <li>Po przekroczeniu czasu oczekiwania treść jest zachowana i pracownik może dokończyć klasyfikację ręcznie.</li>
+    </ul>
 
     <h2>Po czym poznasz, że funkcja pomaga?</h2>
     <p>Zapisz jedno kryterium do sprawdzenia na kolejnej próbce, np. ile poprawnych sugestii model poda dla zgłoszeń opisanych bez słów z reguł. Sprawdź również, ile błędnych sugestii musi poprawić pracownik. Trzy przypadki z lekcji pomagają zaprojektować zachowanie funkcji, a ocenę jakości oprzesz na większym zbiorze.</p>
