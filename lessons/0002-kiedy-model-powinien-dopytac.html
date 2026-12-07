@@ -4,8 +4,27 @@
 <p>Model tworzy odpowiedź z informacji dostępnych w danym zadaniu. Gdy brakuje faktu, może sięgnąć do źródła, jeśli ma do niego dostęp, albo poprosić o dostępne dane. Gdy brakuje decyzji, potrzebny jest wybór osoby odpowiedzialnej. W obu przypadkach model może przygotować użyteczną część wyniku i wskazać warunek, od którego zależy reszta. <a href="https://model-spec.openai.com/2025-12-18.html">OpenAI Model Spec, sekcje o założeniach i pytaniach doprecyzowujących</a></p>
 <h2>Przećwicz na tickecie</h2>
 <blockquote>Przygotuj ticket i kryteria akceptacji dla eksportu CSV. Limit rekordów ma być taki jak w obecnym eksporcie. Zespół produktowy jeszcze nie ustalił, czy nieudany eksport ma się automatycznie ponawiać.</blockquote>
-<p>Masz dostęp do kodu obecnego eksportu. Jaką jedną rzecz zlecisz agentowi do sprawdzenia i jakie jedno pytanie zadasz zespołowi? Zapisz odpowiedź przed rozwinięciem.</p>
-<details><summary>Sprawdź odpowiedź</summary><p>Zleć odczyt limitu z kodu lub konfiguracji i poproś o ścieżkę do źródła. Zespół zapytaj, czy eksport ma być ponawiany automatycznie. Jeśli tak, dopytaj o warunki ponowienia. Szkic ticketu może już zawierać potwierdzony limit i oznaczoną otwartą decyzję o ponawianiu.</p></details>
+<p>Masz poniżej dwa pliki z fikcyjnego projektu. Wklej je do czatu albo wskaż agentowi katalog <code>examples/0002/</code> w tym repozytorium.</p>
+<h3>Konfiguracja eksportu</h3>
+<pre><code>export const LEGACY_EXPORT_MAX_ROWS = 5_000;</code></pre>
+<p>Plik źródłowy. <a href="../examples/0002/config.mjs">config.mjs</a></p>
+<h3>Walidacja liczby rekordów</h3>
+<pre><code>import { LEGACY_EXPORT_MAX_ROWS } from "./config.mjs";
+
+export function assertExportSize(rowCount) {
+  if (rowCount &gt; LEGACY_EXPORT_MAX_ROWS) {
+    throw new RangeError("Przekroczono limit rekordów eksportu.");
+  }
+}</code></pre>
+<p>Plik źródłowy. <a href="../examples/0002/legacy-export.mjs">legacy-export.mjs</a></p>
+<p>Przewidź, co zrobi funkcja dla 4 999, 5 000 i 5 001 rekordów. Następnie poproś agenta o dwa kryteria akceptacji z podaniem pliku źródłowego i jedno pytanie do zespołu produktowego.</p>
+<details><summary>Przykładowy wynik i sprawdzenie</summary>
+<ul>
+<li>Dla 4 999 i 5 000 rekordów walidacja przepuszcza eksport. Kryterium akceptacji może wymagać, aby przy dokładnie 5 000 rekordach limit nie blokował eksportu.</li>
+<li>Przy 5 001 rekordach walidacja zgłasza błąd limitu. <code>config.mjs</code> ustala próg, a warunek <code>&gt;</code> w <code>legacy-export.mjs</code> rozstrzyga zachowanie na granicy.</li>
+<li>Pytanie do zespołu: „Czy po nieudanym eksporcie wznawiamy go automatycznie, czy użytkownik musi rozpocząć go ponownie?” Zapisz to jako otwartą decyzję w tickecie.</li>
+</ul>
+</details>
 <p>Jutro spróbuj z pamięci na innym przykładzie. Przy wyborze hotelu oddziel fakt do sprawdzenia, np. godzinę zameldowania, od decyzji osoby podróżującej, np. ile jest gotowa dopłacić za późny przyjazd.</p>
 <p>Wklej tutaj swoje polecenie lub zapytaj o dowolny przypadek z pracy. Sprawdzimy, która informacja rozstrzyga wynik i skąd można ją wziąć.</p>
 <p><a href="../reference/brak-danych.html">Ściąga o brakujących danych</a></p>

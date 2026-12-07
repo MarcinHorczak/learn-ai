@@ -5,11 +5,25 @@
 <h2>Co się dzieje, gdy pytasz?</h2>
 <p>Podczas treningu model uczy się wzorców na danych. Gdy wysyłasz wiadomość, dostarczasz mu kontekst do tego konkretnego zadania. Model tworzy tekst krok po kroku, przypisując prawdopodobieństwa następnym tokenom, czyli jednostkom takim jak fragmenty słów. Dlatego nawet płynnie napisana odpowiedź może zawierać szczegół, którego nie ma w materiale. <a href="https://help.openai.com/en/articles/7842364-how-chatgpt-and-our-foundation-models-are-developed">OpenAI o treningu i generowaniu</a> · <a href="https://help.openai.com/en/articles/8912793-provenance-signals-in-content-processed-by-openai-tools">OpenAI o tokenach</a></p>
 <h2>Sprawdź na dwóch rozmowach</h2>
-<p>Otwórz dwa nowe czaty z tym samym modelem. Przed wysłaniem przewidź, co każda wersja pozwoli powiedzieć o terminie.</p>
-<ol><li>W pierwszym czacie wyślij <blockquote>Napisz dwuzdaniowy status wdrożenia dla zespołu.</blockquote></li>
-<li>W drugim wyślij <blockquote>Napisz dwuzdaniowy status wdrożenia dla zespołu na podstawie notatki. Jeśli brakuje terminu, powiedz to wprost.<br>Notatka — testy zakończone. Wdrożenie czeka na zgodę Ani. Terminu jeszcze nie ustalono.</blockquote></li>
-<li>W drugiej odpowiedzi wskaż fragment, który ma oparcie w notatce. Sprawdź, czy tekst nie dodaje daty lub informacji o uzyskanej zgodzie.</li></ol>
-<details><summary>Sprawdź swój wynik</summary><p>Notatka potwierdza zakończone testy, oczekiwanie na zgodę i brak terminu. Pierwszy czat może poprosić o dane albo wygenerować przykładowy status. Konkretna data z którejkolwiek odpowiedzi wymagałaby osobnego źródła.</p></details>
+<p>Użyj tego samego modelu w dwóch nowych czatach. W obu wyślij to samo polecenie. W drugim doklej poniższy fikcyjny raport CI. Porównasz w ten sposób wpływ danych przy tej samej instrukcji.</p>
+<blockquote>Napisz dwuzdaniowy status wdrożenia produkcyjnego dla zespołu. Oprzyj się na dostępnych danych. Jeśli nie możesz potwierdzić terminu, powiedz to wprost.</blockquote>
+<h3>Dane do drugiego czatu</h3>
+<pre><code>{
+  "commit": "8d3c7ba",
+  "environment": "staging",
+  "checks": {
+    "passed": 42,
+    "failed": 0
+  },
+  "approval": "pending",
+  "production_deploy_at": null
+}</code></pre>
+<p>Link do skopiowania danych. <a href="../examples/0001/ci-report.json">ci-report.json</a></p>
+<p>Przypisz każdemu twierdzeniu w drugiej odpowiedzi pole z JSON-a. Co da się powiedzieć o testach, zgodzie i terminie? Co zmieniłoby się w odpowiedzi po podmianie samego pola <code>approval</code> na <code>"approved"</code>?</p>
+<details><summary>Przykładowy wynik i sprawdzenie</summary>
+<blockquote>Dla commita 8d3c7ba na środowisku testowym przeszły 42 testy i żaden nie zakończył się błędem. Zgoda na wdrożenie jest w toku, a raport nie podaje terminu wdrożenia produkcyjnego.</blockquote>
+<p><code>checks</code> potwierdza wynik testów, <code>approval</code> stan zgody, a <code>production_deploy_at: null</code> brak daty w raporcie. Po zmianie na <code>"approved"</code> możesz potwierdzić zgodę. Termin nadal wymaga osobnego źródła.</p>
+</details>
 <p>Jutro spróbuj z pamięci ułożyć podobne polecenie do zadania domowego, np. podsumowania dwóch ofert. Jak poprosisz model, żeby zaznaczył brakujące informacje?</p>
 <p>Wróć do tej rozmowy z dwiema odpowiedziami lub pytaniem. Razem sprawdzimy, co wynika ze źródła.</p>
 <p><a href="../reference/kontekst.html">Ściąga o kontekście</a> · <a href="../MISSION.md">Cel nauki</a></p>

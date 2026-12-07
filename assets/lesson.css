@@ -8,3 +8,5 @@ a { color: #15574f; }
 blockquote, details { margin: 1rem 0; padding: .8rem 1rem; border-inline-start: .2rem solid #37746b; background: #edf2eb; }
 summary { cursor: pointer; font-weight: bold; }
 @media print { body, blockquote, details { background: white; } main { margin: 0; width: auto; } }
+
+pre { padding: .8rem 1rem; overflow-x: auto; background: #edf2eb; font-size: .9rem; }
