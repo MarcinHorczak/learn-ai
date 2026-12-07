@@ -6,3 +6,4 @@
 4. Sprawdź odnośniki do lekcji, arkusza stylów i materiałów pod ścieżką `/learn-ai/`. Wewnętrzne adresy zapisuj jako ścieżki względne, bez początkowego ukośnika. Workflow GitHub Actions publikuje główny katalog repozytorium.
 
 5. Do ćwiczenia dołącz fikcyjne dane wejściowe lub fragmenty kodu potrzebne do wykonania zadania. Pokaż je w lekcji, a wieloplikowe przykłady umieść także w `examples/`. Pod odpowiedzią pokaż, jak sprawdzić wynik na tych danych.
+6. Orientacyjnie planuj 10–15 minut na lekcję. Jeśli temat na to pozwala, dodaj drugi wariant ćwiczenia z przykładowym rozwiązaniem.

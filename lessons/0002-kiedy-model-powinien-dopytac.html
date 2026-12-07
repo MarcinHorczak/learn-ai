@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kiedy model powinien dopytać?</title><link rel="stylesheet" href="../assets/lesson.css"></head><body><main><h1>Kiedy model powinien dopytać?</h1><p>Około 6 minut. Przećwicz wybór następnego kroku, kiedy polecenie jest precyzyjne, a odpowiedź nadal zależy od brakującej informacji.</p>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kiedy model powinien dopytać?</title><link rel="stylesheet" href="../assets/lesson.css"></head><body><main><h1>Kiedy model powinien dopytać?</h1><p>Około 12 minut. Przećwicz wybór następnego kroku, kiedy polecenie jest precyzyjne, a odpowiedź nadal zależy od brakującej informacji.</p>
 <h2>Skąd może się wziąć rozstrzygnięcie?</h2>
 <p>Model tworzy odpowiedź z informacji dostępnych w danym zadaniu. Gdy brakuje faktu, może sięgnąć do źródła, jeśli ma do niego dostęp, albo poprosić o dostępne dane. Gdy brakuje decyzji, potrzebny jest wybór osoby odpowiedzialnej. W obu przypadkach model może przygotować użyteczną część wyniku i wskazać warunek, od którego zależy reszta. <a href="https://model-spec.openai.com/2025-12-18.html">OpenAI Model Spec, sekcje o założeniach i pytaniach doprecyzowujących</a></p>
 <h2>Przećwicz na tickecie</h2>
@@ -25,6 +25,12 @@ export function assertExportSize(rowCount) {
 <li>Pytanie do zespołu: „Czy po nieudanym eksporcie wznawiamy go automatycznie, czy użytkownik musi rozpocząć go ponownie?” Zapisz to jako otwartą decyzję w tickecie.</li>
 </ul>
 </details>
+<h2>Sprawdź, co naprawdę wynika z kodu</h2>
+<p>Masz jeszcze fragment wywołania walidatora w dotychczasowym eksporcie. Model może zobaczyć, że sprawdzamy tylko aktywne rekordy, i uznać, że nowy eksport też ma pomijać nieaktywne. Wymaganie z ćwiczenia potwierdza wspólny limit. Sposób liczenia dla nowego eksportu pozostaje otwarty.</p>
+<pre><code>const activeRows = rows.filter(row =&gt; row.active);
+assertExportSize(activeRows.length);</code></pre>
+<p>Dane do sprawdzenia to 5 001 rekordów, w tym 5 000 aktywnych i 1 nieaktywny. Zapisz oczekiwany wynik dla obu sposobów liczenia. Następnie poproś agenta o aktualizację szkicu ticketu z zaznaczoną decyzją produktową.</p>
+<details><summary>Sprawdź obie wersje</summary><p>Dotychczasowy eksport przepuszcza walidację, bo liczy 5 000 aktywnych rekordów. Walidacja wszystkich 5 001 rekordów przekroczyłaby limit. W tickecie zapisz stały próg 5 000 oraz pytanie: „Czy limit dotyczy wszystkich rekordów, czy tylko tych zakwalifikowanych do eksportu?”.</p></details>
 <p>Jutro spróbuj z pamięci na innym przykładzie. Przy wyborze hotelu oddziel fakt do sprawdzenia, np. godzinę zameldowania, od decyzji osoby podróżującej, np. ile jest gotowa dopłacić za późny przyjazd.</p>
 <p>Wklej tutaj swoje polecenie lub zapytaj o dowolny przypadek z pracy. Sprawdzimy, która informacja rozstrzyga wynik i skąd można ją wziąć.</p>
 <p><a href="../reference/brak-danych.html">Ściąga o brakujących danych</a></p>
