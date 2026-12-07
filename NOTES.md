@@ -1,3 +1,3 @@
 # Notatki kursu
 
-Lekcje po polsku, około 10–15 minut. Każde ćwiczenie zawiera przykładowe dane i odpowiedź do samodzielnego sprawdzenia.
+Lekcje po polsku, około 20–25 minut. Każde ćwiczenie zawiera przykładowe dane i odpowiedź do samodzielnego sprawdzenia.
