@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Co powierzyć modelowi?</title>
+  <link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+  <main>
+    <h1>Co powierzyć modelowi?</h1>
+    <p>Około 12 minut</p>
+    <p>Zaprojektuj pierwszą wersję funkcji porządkującej zgłoszenia. Na końcu będziesz mieć opis tego, co sprawdza kod, co proponuje model i kiedy decyzję przejmuje człowiek.</p>
+
+    <h2>Punkt wyjścia</h2>
+    <p>Pracownik wsparcia czyta zgłoszenie i wybiera kategorię: płatności, konto albo problem techniczny. Zacznij od prostej reguły, np. słowa „faktura” sugerują płatności. Taka wersja da Ci wynik do porównania, gdy dodasz model interpretujący swobodny tekst. <a href="https://developers.google.com/machine-learning/guides/rules-of-ml#rule_1_dont_be_afraid_to_launch_a_product_without_machine_learning">Google: Rules of Machine Learning, reguła 1</a></p>
+
+    <h2>Przydziel odpowiedzialność</h2>
+    <pre><code>[
+  { "id": 101, "text": "Pobrano mi opłatę dwa razy." },
+  { "id": 102, "text": "Po aktualizacji nie mogę się zalogować." },
+  { "id": 103, "text": "  " }
+]</code></pre>
+    <ol>
+      <li>Dla każdego zgłoszenia zapisz oczekiwany wynik i wskaż, kto go ustala: kod, model czy człowiek.</li>
+      <li>Zaproponuj strukturę wyniku. Oddziel sugestię modelu od kategorii zaakceptowanej przez pracownika.</li>
+      <li>Załóż, że odpowiedź modelu nie przychodzi. Zapisz, co widzi pracownik i jak kończy zadanie.</li>
+    </ol>
+
+    <details>
+      <summary>Porównaj z przykładowym projektem</summary>
+      <ul>
+        <li><strong>101.</strong> Model może zaproponować „płatności”. Prosta reguła szukająca wyłącznie słowa „faktura” nie wykryje tego opisu. Pracownik może zaakceptować albo poprawić sugestię.</li>
+        <li><strong>102.</strong> Zgłoszenie pasuje do problemu z kontem i do usterki po aktualizacji. Zachowaj je do ręcznej klasyfikacji lub doprecyzowania.</li>
+        <li><strong>103.</strong> Kod odrzuca tekst pusty po usunięciu białych znaków. Model jest tu zbędny.</li>
+      </ul>
+      <pre><code>{
+  "id": 101,
+  "suggestedCategory": "billing",
+  "confirmedCategory": null
+}</code></pre>
+      <p>Kod sprawdza, czy sugestia znajduje się na liście kategorii, zanim pokaże ją w interfejsie. Przy przekroczeniu czasu oczekiwania interfejs zachowuje treść zgłoszenia i pozwala wybrać kategorię ręcznie.</p>
+    </details>
+
+    <h2>Po czym poznasz, że funkcja pomaga?</h2>
+    <p>Zapisz jedno kryterium do sprawdzenia na kolejnej próbce, np. ile poprawnych sugestii model poda dla zgłoszeń opisanych bez słów z reguł. Sprawdź również, ile błędnych sugestii musi poprawić pracownik. Trzy przypadki z lekcji pomagają zaprojektować zachowanie funkcji, a ocenę jakości oprzesz na większym zbiorze.</p>
+    <p>Wklej swój podział albo pytanie do rozmowy z agentem. Możemy sprawdzić, czy każda ścieżka ma wyraźny wynik i czy interfejs pozwala dokończyć zadanie.</p>
+    <nav aria-label="Materiały kursu"><a href="../">Spis lekcji</a> · <a href="../reference/podzial-odpowiedzialnosci.html">Ściąga o podziale odpowiedzialności</a></nav>
+  </main>
+</body>
+</html>
