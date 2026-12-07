@@ -1,10 +1,10 @@
 # Misja
 
-Projektować sposób pracy z agentem AI w zadaniach programistycznych i umieć sprawdzić, czy wynik nadaje się do użycia.
+Projektować sposób pracy z agentem AI w codziennej pracy React developera i umieć sprawdzić, czy wynik nadaje się do użycia.
 
 ## Cel najbliższego etapu
 
-Usprawnić jeden powtarzalny proces, na przykład przejście od niejasnego wymagania do ticketu gotowego do wdrożenia. Sprawdzić ten sam proces na dwóch zadaniach, w tym na jednym z brakującymi lub sprzecznymi danymi.
+Usprawnić jeden powtarzalny proces, na przykład przejście od niejasnego wymagania dotyczącego interfejsu do ticketu z kryteriami akceptacji i testem zachowania użytkownika. Sprawdzić ten sam proces na dwóch zadaniach, w tym na jednym z brakującymi lub sprzecznymi danymi.
 
 ## Po czym poznać postęp
 
@@ -14,7 +14,7 @@ Usprawnić jeden powtarzalny proces, na przykład przejście od niejasnego wymag
 
 ## Jak ćwiczyć
 
-Każdy mechanizm wyjaśnić prostym językiem i przećwiczyć na danych lub kodzie. Gdy pasuje do tematu, zastosować tę samą metodę w codziennym zadaniu, np. przy porównywaniu ofert na podstawie dokumentów.
+Każdy mechanizm wyjaśnić prostym językiem i przećwiczyć na przykładowych danych, komponentach React i testach zachowania interfejsu. Gdy pasuje do tematu, zastosować tę samą metodę w codziennym zadaniu, np. przy porównywaniu ofert na podstawie dokumentów.
 
 ## Lekcje
 
