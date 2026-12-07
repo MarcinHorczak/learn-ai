@@ -1,9 +1,9 @@
 :root {
-  color-scheme: light;
-  --paper: #f8f6ef;
-  --ink: #202a25;
-  --accent: #245c48;
-  --panel: #e9eee5;
+  color-scheme: dark;
+  --paper: #151a17;
+  --ink: #f0eee6;
+  --accent: #9bd6b6;
+  --panel: #222c26;
 }
 * { box-sizing: border-box; }
 body {
@@ -22,7 +22,13 @@ pre, details { background: var(--panel); padding: 1rem; border-inline-start: .2r
 pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .9rem; }
 summary { cursor: pointer; font-weight: bold; }
 @media print {
-  body, pre, details { background: white; }
+  :root {
+    color-scheme: light;
+    --paper: #fff;
+    --ink: #202a25;
+    --accent: #245c48;
+    --panel: #fff;
+  }
   main { width: auto; margin: 0; }
   pre { break-inside: avoid; }
 }
